@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InterviewAce - Smart Mock Interview Platform</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Loading Page -->
+    <div id="loading" class="page active">
+        <div class="loading-container">
+            <div class="loading-content">
+                <div class="logo-loading"></div>
+                <div class="loading-text">InterviewAce</div>
+                <div class="loading-subtitle">Preparing your smart interview platform...</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Login Page -->
+    <div id="auth" class="page">
+        <div class="auth-container">
+            <div class="auth-left">
+                <div style="color: white; text-align: center;">
+                    <h1 style="font-size: 48px; font-weight: 700; margin-bottom: 20px;">InterviewAce</h1>
+                    <p style="font-size: 20px; opacity: 0.9;">Master your interviews with AI-powered practice sessions</p>
+                </div>
+            </div>
+            <div class="auth-right">
+                <div class="auth-form">
+                    <div class="auth-header">
+                        <h2 class="auth-title">Welcome Back</h2>
+                        <p class="auth-subtitle">Sign in to continue your interview preparation</p>
+                    </div>
+                    <form>
+                        <div class="form-group">
+                            <label class="form-label">Email Address</label>
+                            <input type="email" class="form-input" placeholder="Enter your email" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Password</label>
+                            <input type="password" class="form-input" placeholder="Enter your password" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary" onclick="showPage('home')">Sign In</button>
+                    </form>
+                    <div class="auth-divider">
+                        <span>Or continue with</span>
+                    </div>
+                    <div class="social-login">
+                        <button class="btn btn-social">
+                            <span>🔍</span> Google
+                        </button>
+                        <button class="btn btn-social">
+                            <span>💼</span> LinkedIn
+                        </button>
+                    </div>
+                    <p style="text-align: center; margin-top: 20px; color: #666;">
+                        Don't have an account? <a href="#" style="color: #667eea; text-decoration: none;">Sign up</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header id="header" class="header" style="display: none;">
+        <nav class="nav">
+            <div class="logo">InterviewAce</div>
+            <ul class="nav-links">
+                <li><a href="#" onclick="showPage('home')" class="active">Home</a></li>
+                <li><a href="#" onclick="showPage('interview')">Mock Interview</a></li>
+                <li><a href="#" onclick="showPage('resume')">Resume Parser</a></li>
+                <li><a href="#" onclick="showPage('previous')">Previous Interviews</a></li>
+                <li><a href="#" onclick="showPage('dashboard')">Dashboard</a></li>
+                <li><a href="#" onclick="showPage('about')">About</a></li>
+                <li><a href="#" onclick="showPage('howto')">How to Use</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button class="btn btn-outline" onclick="showPage('auth')">Logout</button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Home Page -->
+    <div id="home" class="page">
+        <div class="main-content">
+            <section class="hero">
+                <div class="container">
+                    <div class="hero-content">
+                        <h1 class="hero-title">Master Your Next Interview</h1>
+                        <p class="hero-subtitle">Practice with AI-powered mock interviews, get instant feedback, and boost your confidence for any job opportunity</p>
+                        <div class="hero-actions">
+                            <button class="btn btn-hero" onclick="showPage('interview')">Start Mock Interview</button>
+                            <button class="btn btn-hero" onclick="showPage('resume')">Upload Resume</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="features">
+                <div class="container">
+                    <h2 class="section-title">Why Choose InterviewAce?</h2>
+                    <div class="features-grid">
+                        <div class="feature-card">
+                            <div class="feature-icon">🎯</div>
+                            <h3 class="feature-title">AI-Powered Questions</h3>
+                            <p class="feature-description">Get personalized interview questions based on your role, experience, and industry requirements.</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">📊</div>
+                            <h3 class="feature-title">Real-time Analysis</h3>
+                            <p class="feature-description">Receive instant feedback on your communication skills, body language, and answer quality.</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">🎥</div>
+                            <h3 class="feature-title">Video Practice</h3>
+                            <p class="feature-description">Practice with realistic video interviews that simulate actual interview environments.</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">📈</div>
+                            <h3 class="feature-title">Progress Tracking</h3>
+                            <p class="feature-description">Monitor your improvement over time with detailed analytics and performance metrics.</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">🔍</div>
+                            <h3 class="feature-title">Resume Parsing</h3>
+                            <p class="feature-description">Smart resume analysis to generate relevant questions tailored to your background.</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">💼</div>
+                            <h3 class="feature-title">Industry-Specific</h3>
+                            <p class="feature-description">Specialized interview scenarios for different industries and job roles.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <!-- Mock Interview Page -->
+    <div id="interview" class="page">
+        <div class="main-content">
+            <div class="interview-container">
+                <div class="container">
+                    <h2 class="section-title">Mock Interview Setup</h2>
+                    
+                    <div class="interview-setup">
+                        <div class="setup-card">
+                            <h3 class="setup-title">Interview Configuration</h3>
+                            <div class="form-group">
+                                <label class="form-label">Job Role</label>
+                                <select class="form-select">
+                                    <option>Software Engineer</option>
+                                    <option>Data Scientist</option>
+                                    <option>Product Manager</option>
+                                    <option>Marketing Manager</option>
+                                    <option>Sales Representative</option>
+                                    <option>UI/UX Designer</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Experience Level</label>
+                                <select class="form-select">
+                                    <option>Entry Level (0-2 years)</option>
+                                    <option>Mid Level (3-5 years)</option>
+                                    <option>Senior Level (6-10 years)</option>
+                                    <option>Lead Level (10+ years)</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Interview Type</label>
+                                <select class="form-select">
+                                    <option>Technical Interview</option>
+                                    <option>Behavioral Interview</option>
+                                    <option>Case Study</option>
+                                    <option>System Design</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="setup-card">
+                            <h3 class="setup-title">Camera Preview</h3>
+                            <div class="camera-preview">
+                                <div class="video-placeholder">
+                                    📹 Camera will activate here
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="interview-controls">
+                        <button class="btn-interview" onclick="startInterview()">Start Interview</button>
+                        <p style="margin-top: 20px; color: #666;">Make sure you're in a quiet environment with good lighting</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Resume Upload Page -->
+    <div id="resume" class="page">
+        <div class="main-content">
+            <div class="upload-container">
+                <div class="container">
+                    <h2 class="section-title">Resume Upload & Analysis</h2>
+                    <p style="text-align: center; color: #666; margin-bottom: 40px; font-size: 18px;">Upload your resume to get personalized interview questions and feedback</p>
+                    
+                    <div class="upload-zone" onclick="document.getElementById('resume-file').click()">
+                        <div class="upload-icon">📄</div>
+                        <div class="upload-text">Drop your resume here</div>
+                        <div class="upload-subtext">Or click to browse files (PDF, DOC, DOCX)</div>
+                        <input type="file" id="resume-file" class="file-input" accept=".pdf,.doc,.docx" onchange="handleFileUpload(this)">
+                    </div>
+                    
+                    <div id="upload-progress" style="display: none; margin-top: 30px;">
+                        <div style="background: #f0f0f0; border-radius: 10px; overflow: hidden;">
+                            <div id="progress-bar" style="height: 8px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); width: 0%; transition: width 0.3s ease;"></div>
+                        </div>
+                        <p style="text-align: center; margin-top: 10px; color: #666;">Analyzing your resume...</p>
+                    </div>
+                    
+                    <div id="resume-analysis" style="display: none; margin-top: 40px;">
+                        <div class="dashboard-grid">
+                            <div class="dashboard-card">
+                                <h3 class="card-title">Resume Summary</h3>
+                                <p><strong>Name:</strong> John Doe</p>
+                                <p><strong>Role:</strong> Software Engineer</p>
+                                <p><strong>Experience:</strong> 3 years</p>
+                                <p><strong>Skills:</strong> JavaScript, React, Node.js, Python</p>
+                            </div>
+                            <div class="dashboard-card">
+                                <h3 class="card-title">Recommendations</h3>
+                                <p>✅ Strong technical background</p>
+                                <p>⚠️ Add more quantified achievements</p>
+                                <p>⚠️ Include soft skills examples</p>
+                                <p>✅ Good project experience</p>
+                            </div>
+                        </div>
+                        <div style="text-align: center; margin-top: 30px;">
+                            <button class="btn btn-primary" onclick="showPage('interview')">Start Personalized Interview</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dashboard Page -->
+    <div id="dashboard" class="page">
+        <div class="main-content">
+            <div class="dashboard">
+                <div class="container">
+                    <div class="dashboard-header">
+                        <h1 class="dashboard-title">Interview Performance Dashboard</h1>
+                        <p style="color: #666; font-size: 18px;">Track your progress and improve your interview skills</p>
+                    </div>
+                    
+                    <div class="dashboard-grid">
+                        <div class="dashboard-card">
+                            <h3 class="card-title">Overall Performance</h3>
+                            <div class="score-circle">
+                                <div class="score-text">85%</div>
+                            </div>
+                            <p style="text-align: center; color: #666;">Great improvement over last month!</p>
+                        </div>
+                        
+                        <div class="dashboard-card">
+                            <h3 class="card-title">Recent Feedback</h3>
+                            <div style="margin-bottom: 15px;">
+                                <strong>Communication Skills:</strong>
+                                <div style="background: #e8f5e8; padding: 10px; border-radius: 8px; margin: 5px 0;">
+                                    Excellent clarity and confidence in responses
+                                </div>
+                            </div>
+                            <div style="margin-bottom: 15px;">
+                                <strong>Technical Knowledge:</strong>
+                                <div style="background: #fff3cd; padding: 10px; border-radius: 8px; margin: 5px 0;">
+                                    Consider elaborating more on system design concepts
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="dashboard-card">
+                            <h3 class="card-title">Interview Statistics</h3>
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 15px;">
+                                <span>Total Interviews:</span>
+                                <strong>12</strong>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 15px;">
+                                <span>Average Score:</span>
+                                <strong>82%</strong>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 15px;">
+                                <span>Best Performance:</span>
+                                <strong>94%</strong>
+                            </div>
+                            <div style="display: flex; justify-content: space-between;">
+                                <span>This Month:</span>
+                                <strong>5 interviews</strong>
+                            </div>
+                        </div>
+                        
+                        <div class="dashboard-card">
+                            <h3 class="card-title">Skill Breakdown</h3>
+                            <div style="margin-bottom: 10px;">
+                                <div style="display: flex; justify-content: space-between; margin-bottom: 5px;">
+                                    <span>Communication</span>
+                                    <span>90%</span>
+                                </div>
+                                <div style="background: #e1e5e9; border-radius: 4px; height: 8px;">
+                                    <div style="background: #667eea; height: 100%; width: 90%; border-radius: 4px;"></div>
+                                </div>
+                            </div>
+                            <div style="margin-bottom: 10px;">
+                                <div style="display: flex; justify-content: space-between; margin-bottom: 5px;">
+                                    <span>Technical Skills</span>
+                                    <span>78%</span>
+                                </div>
+                                <div style="background: #e1e5e9; border-radius: 4px; height: 8px;">
+                                    <div style="background: #667eea; height: 100%; width: 78%; border-radius: 4px;"></div>
+                                </div>
+                            </div>
+                            <div style="margin-bottom: 10px;">
+                                <div style="display: flex; justify-content: space-between; margin-bottom: 5px;">
+                                    <span>Problem Solving</span>
+                                    <span>85%</span>
+                                </div>
+                                <div style="background: #e1e5e9; border-radius: 4px; height: 8px;">
+                                    <div style="background: #667eea; height: 100%; width: 85%; border-radius: 4px;"></div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="dashboard-card">
+                            <h3 class="card-title">Recommended Actions</h3>
+                            <div style="background: #f8f9ff; padding: 15px; border-radius: 10px; margin-bottom: 15px;">
+                                <strong>🎯 Focus Area:</strong> System Design
+                                <p style="margin: 5px 0; color: #666;">Practice more system design questions</p>
+                            </div>
+                            <div style="background: #f8f9ff; padding: 15px; border-radius: 10px;">
+                                <strong>📚 Suggested Topic:</strong> Database Design
+                                <p style="margin: 5px 0; color: #666;">Review database concepts and design patterns</p>
+                            </div>
+                        </div>
+                        
+                        <div class="dashboard-card">
+                            <h3 class="card-title">Quick Actions</h3>
+                            <button class="btn btn-primary" style="width: 100%; margin-bottom: 10px;" onclick="showPage('interview')">Start New Interview</button>
+                            <button class="btn btn-outline" style="width: 100%; margin-bottom: 10px;" onclick="showPage('previous')">View All Interviews</button>
+                            <button class="btn btn-outline" style="width: 100%;" onclick="showPage('resume')">Update Resume</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Previous Interviews Page -->
+    <div id="previous" class="page">
+        <div class="main-content">
+            <div class="interviews-list">
+                <div class="container">
+                    <h2 class="section-title">Previous Interview Sessions</h2>
+                    
+                    <div class="interview-item">
+                        <div class="interview-details">
+                            <h3>Software Engineer - Technical</h3>
+                            <div class="interview-meta">
+                                <span>📅 March 15, 2024</span> • 
+                                <span>⏱️ 45 minutes</span> • 
+                                <span>💼 Tech Company</span>
+                            </div>
+                        </div>
+                        <div style="text-align: right;">
+                            <div class="interview-score">94%</div>
+                            <button class="btn btn-outline" onclick="viewInterviewDetails(1)">View Details</button>
+                        </div>
+                    </div>
+                    
+                    <div class="interview-item">
+                        <div class="interview-details">
+                            <h3>Product Manager - Behavioral</h3>
+                            <div class="interview-meta">
+                                <span>📅 March 10, 2024</span> • 
+                                <span>⏱️ 35 minutes</span> • 
+                                <span>💼 E-commerce</span>
+                            </div>
+                        </div>
+                        <div style="text-align: right;">
+                            <div class="interview-score">87%</div>
+                            <button class="btn btn-outline" onclick="viewInterviewDetails(2)">View Details</button>
+                        </div>
+                    </div>
+                    
+                    <div class="interview-item">
+                        <div class="interview-details">
+                            <h3>Data Scientist - Case Study</h3>
+                            <div class="interview-meta">
+                                <span>📅 March 5, 2024</span> • 
+                                <span>⏱️ 55 minutes</span> • 
+                                <span>💼 Healthcare</span>
+                            </div>
+                        </div>
+                        <div style="text-align: right;">
+                            <div class="interview-score">76%</div>
+                            <button class="btn btn-outline" onclick="viewInterviewDetails(3)">View Details</button>
+                        </div>
+                    </div>
+                    
+                    <div class="interview-item">
+                        <div class="interview-details">
+                            <h3>UI/UX Designer - Portfolio Review</h3>
+                            <div class="interview-meta">
+                                <span>📅 February 28, 2024</span> • 
+                                <span>⏱️ 40 minutes</span> • 
+                                <span>💼 Design Agency</span>
+                            </div>
+                        </div>
+                        <div style="text-align: right;">
+                            <div class="interview-score">91%</div>
+                            <button class="btn btn-outline" onclick="viewInterviewDetails(4)">View Details</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- About Us Page -->
+    <div id="about" class="page">
+        <div class="main-content">
+            <section style="padding: 60px 0; background: white;">
+                <div class="container">
+                    <h2 class="section-title">About InterviewAce</h2>
+                    <div style="max-width: 800px; margin: 0 auto; text-align: center;">
+                        <p style="font-size: 20px; color: #666; line-height: 1.8; margin-bottom: 40px;">
+                            InterviewAce is the leading AI-powered mock interview platform designed to help job seekers practice, improve, and ace their interviews with confidence. Our advanced technology provides personalized feedback and realistic interview scenarios.
+                        </p>
+                    </div>
+                    
+                    <div class="features-grid" style="margin-top: 60px;">
+                        <div class="feature-card">
+                            <div class="feature-icon">🚀</div>
+                            <h3 class="feature-title">Our Mission</h3>
+                            <p class="feature-description">To democratize interview preparation and help everyone achieve their career goals through innovative technology and personalized guidance.</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">👥</div>
+                            <h3 class="feature-title">Expert Team</h3>
+                            <p class="feature-description">Built by industry veterans from top tech companies, HR professionals, and AI researchers with decades of combined experience.</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">🎯</div>
+                            <h3 class="feature-title">Proven Results</h3>
+                            <p class="feature-description">Over 100,000 successful interviews conducted with 95% of users reporting improved confidence and performance.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <!-- How to Use Page -->
+    <div id="howto" class="page">
+        <div class="main-content">
+            <section style="padding: 60px 0; background: white;">
+                <div class="container">
+                    <h2 class="section-title">How to Use InterviewAce</h2>
+                    
+                    <div style="max-width: 800px; margin: 0 auto;">
+                        <div style="background: #f8f9ff; padding: 40px; border-radius: 20px; margin-bottom: 30px; border-left: 5px solid #667eea;">
+                            <h3 style="color: #667eea; margin-bottom: 15px;">📝 Step 1: Upload Your Resume</h3>
+                            <p style="color: #666; line-height: 1.6;">Start by uploading your resume in PDF, DOC, or DOCX format. Our AI will analyze your background, skills, and experience to create personalized interview questions.</p>
+                        </div>
+                        
+                        <div style="background: #f8f9ff; padding: 40px; border-radius: 20px; margin-bottom: 30px; border-left: 5px solid #667eea;">
+                            <h3 style="color: #667eea; margin-bottom: 15px;">⚙️ Step 2: Configure Your Interview</h3>
+                            <p style="color: #666; line-height: 1.6;">Select your target job role, experience level, and interview type. Choose from technical, behavioral, case study, or system design interviews based on your needs.</p>
+                        </div>
+                        
+                        <div style="background: #f8f9ff; padding: 40px; border-radius: 20px; margin-bottom: 30px; border-left: 5px solid #667eea;">
+                            <h3 style="color: #667eea; margin-bottom: 15px;">🎥 Step 3: Practice with Video</h3>
+                            <p style="color: #666; line-height: 1.6;">Enable your camera and microphone for a realistic interview experience. Our AI will analyze your verbal and non-verbal communication in real-time.</p>
+                        </div>
+                        
+                        <div style="background: #f8f9ff; padding: 40px; border-radius: 20px; margin-bottom: 30px; border-left: 5px solid #667eea;">
+                            <h3 style="color: #667eea; margin-bottom: 15px;">📊 Step 4: Receive Instant Feedback</h3>
+                            <p style="color: #666; line-height: 1.6;">Get detailed feedback on your performance including communication skills, technical knowledge, and areas for improvement with actionable suggestions.</p>
+                        </div>
+                        
+                        <div style="background: #f8f9ff; padding: 40px; border-radius: 20px; margin-bottom: 30px; border-left: 5px solid #667eea;">
+                            <h3 style="color: #667eea; margin-bottom: 15px;">📈 Step 5: Track Your Progress</h3>
+                            <p style="color: #666; line-height: 1.6;">Monitor your improvement over time through your dashboard. Review previous interviews, track performance metrics, and identify patterns.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <!-- Modal for Interview Details -->
+    <div id="interview-modal" class="modal">
+        <div class="modal-content">
+            <h3 class="modal-title">Interview Performance Details</h3>
+            <div class="modal-text">
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; text-align: left;">
+                    <div>
+                        <strong>Overall Score:</strong> 94%<br>
+                        <strong>Duration:</strong> 45 minutes<br>
+                        <strong>Questions:</strong> 12 answered
+                    </div>
+                    <div>
+                        <strong>Communication:</strong> 96%<br>
+                        <strong>Technical:</strong> 92%<br>
+                        <strong>Problem Solving:</strong> 94%
+                    </div>
+                </div>
+                <div style="margin-top: 20px; padding: 15px; background: #f0f0f0; border-radius: 8px;">
+                    <strong>Key Strengths:</strong><br>
+                    • Clear and confident communication<br>
+                    • Strong technical knowledge<br>
+                    • Good problem-solving approach
+                </div>
+                <div style="margin-top: 15px; padding: 15px; background: #fff3cd; border-radius: 8px;">
+                    <strong>Areas for Improvement:</strong><br>
+                    • Elaborate more on system design decisions<br>
+                    • Provide more concrete examples
+                </div>
+            </div>
+            <div class="modal-actions">
+                <button class="btn btn-secondary" onclick="closeModal()">Close</button>
+                <button class="btn btn-primary" onclick="showPage('dashboard')">View Dashboard</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer" id="footer" style="display: none;">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>InterviewAce</h4>
+                    <p style="color: rgba(255, 255, 255, 0.7); margin-bottom: 20px;">Master your interviews with AI-powered practice and personalized feedback.</p>
+                    <div style="display: flex; gap: 15px;">
+                        <span style="color: rgba(255, 255, 255, 0.7);">Follow us:</span>
+                        <a href="#" style="color: white;">LinkedIn</a>
+                        <a href="#" style="color: white;">Twitter</a>
+                        <a href="#" style="color: white;">YouTube</a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Platform</h4>
+                    <ul class="footer-links">
+                        <li><a href="#" onclick="showPage('interview')">Mock Interview</a></li>
+                        <li><a href="#" onclick="showPage('resume')">Resume Parser</a></li>
+                        <li><a href="#" onclick="showPage('dashboard')">Dashboard</a></li>
+                        <li><a href="#" onclick="showPage('previous')">Interview History</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Resources</h4>
+                    <ul class="footer-links">
+                        <li><a href="#" onclick="showPage('howto')">How to Use</a></li>
+                        <li><a href="#">Interview Tips</a></li>
+                        <li><a href="#">Career Guide</a></li>
+                        <li><a href="#">Success Stories</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Support</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Contact Us</a></li>
+                        <li><a href="#">Help Center</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 InterviewAce. All rights reserved. Built with ❤️ for job seekers worldwide.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
